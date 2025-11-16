@@ -1,0 +1,25 @@
+{{define "test_tab"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }} - Username Check</title>
+    <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    {{ template "header" . }}
+    <h1>Username Existence Check</h1>
+    <form id="usernameForm">
+        <label for="username">Enter Username:</label>
+        <input type="text" id="username" name="username" required>
+        <button type="submit">Check</button>
+    </form>
+    <div id="response"></div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="/assets/js/test_tab.js"></script>
+    {{ template "footer" . }}
+</body>
+</html>
+{{end}}

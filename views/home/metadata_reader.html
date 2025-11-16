@@ -1,0 +1,158 @@
+{{ define "metadata_reader" }}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ .Title }}</title>
+    <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .container {
+            margin-top: 50px;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .raw-metadata {
+            display: block;
+            height: 100%;
+            max-height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .metadata-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: stretch;
+        }
+    </style>
+</head>
+
+<body>
+    {{ template "header" . }}
+
+    <div class="container">
+        <h1>Upload Image to View Metadata</h1>
+
+        {{ if .Error }}
+        <div class="alert alert-danger" role="alert">
+            {{ .Error }}
+        </div>
+        {{ end }}
+
+        <form action="/metadata_reader" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <!-- <label for="imageFile" class="form-label">Choose an image file:</label> -->
+                <input class="form-control" type="file" id="imageFile" name="image" accept="image/*" multiple required>
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <button type="submit" class="btn btn-primary">Upload and View Metadata</button>
+                <div class="form-check m-0">
+                    <input class="form-check-input" type="checkbox" name="clearPrevious" id="clearPrevious"
+                        value="true">
+                    <label class="form-check-label" for="clearPrevious">
+                        Clear previous images
+                    </label>
+                </div>
+            </div>
+        </form>
+
+        {{ if .MetadataList }}
+        <hr>
+        {{ range .MetadataList }}
+        <div class="row mb-4 align-items-stretch">
+            <div class="col-md-6 d-flex">
+                <img src="/img/metadata_upload/{{ .ImageName }}" alt="{{ .ImageName }}"
+                    class="img-fluid image-preview align-self-start w-100">
+            </div>
+            <div class="col-md-6 d-flex">
+                <div class="metadata-box w-100">
+
+                    <!-- 1) native toggle panel for raw… -->
+                    <details class="mb-3">
+                        <summary class="btn btn-outline-secondary">Show Raw Metadata</summary>
+                        <pre class="raw-metadata">{{ .Metadata.Raw }}</pre>
+                    </details>
+
+                    <!-- 2) …and your existing parsed table below -->
+                    <table class="table table-striped h-100">
+                        <tbody>
+                            {{ if .Metadata.NoFormatingMetadata}}
+                            <tr>
+                                <th>Raw Metadata</th>
+                                <td colspan="11">
+                                    <pre class="raw-metadata h-100">{{ .Metadata.NoFormatingMetadata }}</pre>
+                                </td>
+                            </tr>
+                            {{ else }}
+                            <tr>
+                                <th>Model</th>
+                                <td colspan="11">{{ .Metadata.Model }}</td>
+                            </tr>
+                            <tr>
+                                <th>Positive Prompt</th>
+                                <td colspan="11">{{ .Metadata.PosPrompt }}</td>
+                            </tr>
+                            <tr>
+                                <th>Negative Prompt</th>
+                                <td colspan="11">{{ .Metadata.NegPrompt }}</td>
+                            </tr>
+                            {{ if .Metadata.LoRAs}}
+                            <tr>
+                                <th>Loras</th>
+                                <td colspan="11">{{ .Metadata.LoRAs }}</td>
+                            </tr>
+                            {{ end }}
+
+                            {{ if .Metadata.Embeddings}}
+                            <tr>
+                                <th>Embeddings</th>
+                                <td colspan="11">{{ .Metadata.Embeddings }}</td>
+                            </tr>
+                            {{ end }}
+
+                            {{ if .Metadata.Other }}
+                            <tr>
+                                <th>Other</th>
+                                <td colspan="11">{{ .Metadata.Other }}</td>
+                            </tr>
+                            {{ end }}
+                            <tr>
+                                <th>Steps</th>
+                                <td>{{ .Metadata.Steps }}</td>
+                                <th>Sampler</th>
+                                <td>{{ .Metadata.Sampler }}</td>
+                                <th>Schedule Type</th>
+                                <td>{{ .Metadata.ScheduleType }}</td>
+                                <th>CFG Scale</th>
+                                <td>{{ .Metadata.CFG_Scale }}</td>
+                                <th>Seed</th>
+                                <td>{{ .Metadata.Seed }}</td>
+                                <th>Image Size</th>
+                                <td>{{ .Metadata.ImgSize }}</td>
+                            </tr>
+                            {{ end }}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {{ end }}
+        {{ end }}
+    </div>
+
+    {{ template "footer" . }}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+{{ end }}

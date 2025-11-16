@@ -1,0 +1,46 @@
+.calendar-cell {
+    height: 120px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s;
+    vertical-align: top; /* Ensures content starts at the top */
+}
+
+.calendar-cell:hover {
+    background-color: #f0f8ff;
+}
+
+.calendar-day {
+    font-weight: bold;
+    color: #333;
+}
+
+.reminder-list {
+    margin-top: 8px;
+    font-size: 0.9em;
+    max-height: 60px; /* Fixed height for the reminder list */
+    overflow-y: auto; /* Allows scrolling within the cell */
+    padding-right: 5px; /* Padding to make space for scrollbar */
+}
+
+.reminder-item {
+    color: #555;
+    white-space: nowrap; /* Prevents long text from wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Adds ellipsis for overflow text */
+}
+
+.no-reminders {
+    color: #aaa;
+    font-size: 0.8em;
+}
+
+.calendar-cell-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: transparent;
+}

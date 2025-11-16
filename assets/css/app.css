@@ -1,0 +1,58 @@
+/* Custom Header Styles */
+.navbar {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar-nav .nav-link {
+    margin-right: 20px;
+    font-size: 1.2rem;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #f8f9fa; /* Change the text color on hover */
+}
+
+/* Make the footer stick to the bottom */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container, .container-fluid {
+    flex: 1;
+}
+
+footer {
+    background-color: #343a40; /* Dark background */
+    color: white; /* White text */
+    text-align: center; /* Centered text */
+    padding: 10px 0; /* Padding to make it look neat */
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Custom styles for the homepage */
+#terminal {
+    height: 500px; /* Adjust terminal height as needed */
+}
+
+/* #status {
+    height: 100px; /* Adjust status div height 
+    line-height: 100px; /* Vertically center text 
+} */
+
+.d-grid .btn {
+    padding: 20px; /* Make buttons larger */
+    font-size: 1.2rem; /* Increase button text size */
+}

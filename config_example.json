@@ -1,0 +1,19 @@
+{
+  "logger": {
+    "output": "log",
+    "level": "debug",
+    "format": "json"
+  },
+  "database": {
+    "user": "",
+    "pass": "",
+    "host": "",
+    "port": "",
+    "database": ""
+  },
+  "api_keys": {
+    "weatherAPI": "",
+    "callmebotAPI": "",
+    "phoneNumber": ""
+  }
+}
